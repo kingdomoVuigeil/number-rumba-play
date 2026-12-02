@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fa">
+  <meta name="description" content="Set up your Number Rumba boards and find an optimal sequence of moves with uniform or custom distance costs.">
+  <title>Number Rumba Solver · Rumba Lab</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <div class="brand"><img src="./icon.svg" alt="" width="34" height="34"><span>Rumba Lab</span></div>
+    <button class="manual-button" id="manual-open"><i data-icon="book"></i> How to play</button>
+  </div></header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">Number Rumba <em>Solver</em></h1>
+      <p>Set your starting and target boards to find the best sequence of moves.</p></div>
+      <button id="shuffle" class="button secondary"><i data-icon="shuffle"></i>Shuffle start</button>
+    </section>
+    <div class="board-pair">
+      <section class="board-card panel" aria-labelledby="start-title">
+        <div class="panel-head"><div class="heading-group"><span class="icon-box purple"><i data-icon="layers"></i></span><h2 id="start-title">Starting board</h2></div>
+        <button class="small-button" id="edit-start" aria-label="Edit starting board"><i data-icon="pencil"></i>Edit</button></div>
+        <div id="start-stage" class="board-stage"></div>
+      </section>
+      <section class="board-card panel" aria-labelledby="goal-title">
+        <div class="panel-head"><div class="heading-group"><span class="icon-box mint"><i data-icon="flag"></i></span><h2 id="goal-title">Target board</h2></div>
+        <button class="small-button" id="edit-goal" aria-label="Edit target board"><i data-icon="pencil"></i>Edit</button></div>
+        <div id="goal-stage" class="board-stage"></div>
+      </section>
+    </div>
+    <div class="analysis-grid">
+      <section class="panel settings" aria-labelledby="settings-title">
+        <div class="heading-group section-title"><i data-icon="settings"></i><h2 id="settings-title">Solver settings</h2></div>
+        <form id="settings-form">
+          <fieldset class="modes"><legend>Optimization mode</legend>
+            <label class="mode"><input type="radio" name="mode" value="steps" checked><span class="mode-icon"><i data-icon="steps"></i></span><span class="mode-copy"><strong>Fewest steps</strong><small>Count every move equally.</small></span><span class="radio-mark"></span></label>
+            <label class="mode"><input type="radio" name="mode" value="weighted"><span class="mode-icon"><i data-icon="distance"></i></span><span class="mode-copy"><strong>Weighted distance</strong><small>Set a cost for each move distance.</small></span><span class="radio-mark"></span></label>
+          </fieldset>
+          <fieldset id="weights" hidden><legend>Cost by peg distance</legend><div class="weight-fields">
+            <label>1 space<input type="number" id="w1" min="0.01" max="100" step="0.01" value="1" required></label>
+            <label>2 spaces<input type="number" id="w2" min="0.01" max="100" step="0.01" value="2" required></label>
+            <label>3 spaces<input type="number" id="w3" min="0.01" max="100" step="0.01" value="3" required></label>
+          </div></fieldset>
+          <button type="submit" class="button primary solve-button" id="solve"><i data-icon="route"></i><span>Find solution</span></button>
+        </form>
+      </section>
+      <section class="panel solution" aria-labelledby="solution-title">
+        <div class="panel-head"><div class="heading-group"><i data-icon="list"></i><h2 id="solution-title">Solution path</h2></div><span class="result-badge" id="result-badge" hidden></span></div>
+        <div id="solution-content"></div>
+        <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title" aria-describedby="editor-description">
+    <div class="dialog-head"><h2 id="editor-title">Edit board</h2><button class="icon-button" id="editor-close" aria-label="Close editor"><i data-icon="close"></i></button></div>
+    <p id="editor-description">Select a block, then select another block to swap or a free space to move it.</p>
+    <div class="board-stage" id="editor-stage"></div>
+    <p class="feedback" id="editor-feedback" aria-live="polite"></p>
+    <div class="dialog-actions"><button class="button secondary" id="editor-cancel">Cancel</button><button class="button primary" id="editor-save">Save board</button></div>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <div class="dialog-head"><h2 id="manual-title">How to play</h2><button class="icon-button" id="manual-close" aria-label="Close game instructions"><i data-icon="close"></i></button></div>
+    <p>Move the nine blocks until every color and number matches the target board.</p>
+    <ol class="manual-list">
+      <li><strong>Move one top block.</strong> Lift it from any peg and place it on top of another peg with room. Each peg holds up to three blocks.</li>
+      <li><strong>Enter your puzzle.</strong> Choose Edit on either board and arrange the blocks to match your stand or target card.</li>
+      <li><strong>Choose what to minimize.</strong> Fewest steps counts each transfer as one. Weighted distance charges your chosen cost for crossing one, two, or three peg spaces. A move from A to D crosses three spaces.</li>
+      <li><strong>Follow the solution.</strong> Play the moves or select a step to see the board after that move.</li>
+    </ol>
+    <form method="dialog" class="dialog-actions"><button class="button primary">Got it</button></form>
+  </dialog>
+</body>
+</html>
